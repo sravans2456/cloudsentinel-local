@@ -1,0 +1,8 @@
+.env*
+.venv/
+data/
+.sentinel-qa-*/
+__pycache__/
+*.pyc
+*.sqlite*
+*.key

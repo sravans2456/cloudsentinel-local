@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudSentinel · Secure file sharing</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◇</span> CloudSentinel</div><span class="context">Security operations platform</span><button id="logout" hidden>Sign out</button></header>
+<main>
+<section id="auth" class="auth">
+<div class="intro"><span class="eyebrow">Secure file sharing</span><h1>Secure data.<br>Intelligent defense.</h1><p>Encrypt a document on your device, share it with a colleague and retrieve it when a storage node goes offline.</p>
+<div class="topology" aria-label="Three local replica nodes"><span>Node A</span><span>Node B</span><span>Node C</span></div></div>
+<form id="authform" class="panel authcard">
+<h2 id="authTitle">Sign in</h2><p id="authHint">Unlock your workspace on this device.</p>
+<label>Username<input id="username" required pattern="[a-z0-9][a-z0-9._\-]{2,31}" autocomplete="username" maxlength="32" placeholder="hospital-a" title="3–32 lowercase letters, numbers, dots, underscores or hyphens; start with a letter or number"><small>Use lowercase letters and numbers; no @ or spaces.</small></label>
+<label>Password<input id="password" required type="password" autocomplete="current-password" minlength="12"></label>
+<div id="enroll" hidden><strong>Set up your authenticator</strong><p>Add a time-based account named CloudSentinel and enter this setup key. Keep it until enrollment is complete.</p><code id="seed"></code></div>
+<label id="codeLabel" hidden>Authenticator code<input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+<button class="primary" id="authSubmit">Sign in</button><button type="button" id="switchMode" class="link">Create an account</button>
+</form></section>
+<section id="workspace" hidden>
+<div class="pagehead"><div><span class="eyebrow" id="identity"></span><h1>Security workspace</h1></div><button class="primary" id="uploadOpen">Upload document</button></div>
+<div class="metrics"><article><small>Accessible files</small><b id="fileCount">0</b></article><article><small>Storage nodes online</small><b id="nodeCount">—</b></article><article><small>Denied requests</small><b id="denyCount">0</b></article></div>
+<nav aria-label="Workspace views"><button data-tab="files" class="selected">Documents</button><button data-tab="security">Security events</button><button data-tab="nodes">Storage nodes</button><button data-tab="intelligence">Threat intelligence</button><button data-tab="dlp">Data protection</button><button data-tab="research">Research analytics</button><button data-tab="lab">Simulation lab</button><button data-tab="operator" id="operatorTab" hidden>Operator</button></nav>
+<section class="panel listpanel" id="files"><h2>Your documents</h2><div id="fileList"></div></section>
+<section class="panel listpanel" id="security" hidden><div class="sectionhead"><h2>Your security events</h2><button id="verify">Verify audit chain</button></div><p id="auditStatus"></p><div id="events"></div></section>
+<section class="panel listpanel" id="nodes" hidden><h2>Replica health</h2><p>Each node stores a complete encrypted copy. Reads try A, then B, then C, and verify the ciphertext digest.</p><div id="nodeList"></div></section>
+<section class="panel listpanel" id="intelligence" hidden><h2>Threat intelligence / Zero Trust</h2><p>Observed policy decisions from your activity. Risk is calculated by the backend.</p><div id="threatList"></div></section>
+<section class="panel listpanel" id="dlp" hidden><h2>Data loss prevention</h2><p>Scan a local file without uploading it. Unsupported content is classified conservatively.</p><input type="file" id="dlpFile"><p id="dlpResult"></p><div id="classList"></div></section>
+<section class="panel listpanel" id="research" hidden><h2>Research analytics</h2><p>Observed browser encryption timings for accessible files; not a controlled benchmark.</p><div id="benchList"></div><p>Run python -m tests.evaluate and the benchmark scripts for controlled experiments.</p></section>
+<section class="panel listpanel" id="lab" hidden><h2>Controlled risk simulation</h2><p>Uses the actual policy scoring function on synthetic inputs. No accounts or sessions are modified.</p><div class="actions"><button data-case="normal">Normal</button><button data-case="bulk">Bulk download</button><button data-case="login">Login failures</button><button data-case="denials">Access denials</button></div><p id="labResult"></p></section>
+<section class="panel listpanel" id="operator" hidden><h2>Security operator console</h2><p>Requires an explicitly configured operator account and recent MFA.</p><button id="operatorLoad">Load security events</button> <button id="repair">Repair replicas</button><div id="operatorList"></div></section>
+</section></main>
+<dialog id="uploadDialog"><form id="uploadForm"><h2>Upload document</h2><p>Choose a file up to 8 MiB. Classification and encryption run in this browser.</p><label>Document<input type="file" id="file" required></label><p id="scan" aria-live="polite"></p><label><input type="checkbox" id="restrict"> Mark as Restricted</label><div class="actions"><button type="button" data-close>Cancel</button><button id="uploadSubmit" class="primary" disabled>Encrypt and upload</button></div></form></dialog>
+<dialog id="shareDialog"><form id="shareForm"><h2>Manage sharing</h2><p id="sharingFile"></p><label>Recipient username<input id="recipient" required placeholder="hospital-b"></label><label>Access expires after<select id="hours"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option></select></label><div id="grants"></div><div class="actions"><button type="button" data-close>Close</button><button class="primary">Grant access</button></div></form></dialog>
+<dialog id="stepDialog"><form id="stepForm"><h2>Verify this request</h2><p>Enter a fresh code from your authenticator to continue.</p><label>Six-digit code<input id="stepCode" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6"></label><div class="actions"><button type="button" data-close>Cancel</button><button class="primary">Verify</button></div></form></dialog>
+<div role="status" aria-live="polite" id="notice" hidden></div>
+<script type="module" src="/app.js"></script></body></html>

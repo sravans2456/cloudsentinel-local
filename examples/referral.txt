@@ -1,0 +1,4 @@
+Synthetic training document — Hospital A to Hospital B
+Patient alias: Demo-017
+Referral reason: follow-up appointment for a simulated case.
+For classroom demonstration only.
